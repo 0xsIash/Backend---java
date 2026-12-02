@@ -21,119 +21,99 @@ import com.services.impl.ItemServiceImpl;
 public class ItemController extends HttpServlet {
 	@Resource(name = "jdbc/item")
 	private DataSource dataSource;
-   
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String action = request.getParameter("action");
+	ItemService itemService ;
+	
+	@Override
+	public void init() throws ServletException{
+		try {
+	        itemService = new ItemServiceImpl(dataSource);
+	    } catch (SQLException e) {
+	        throw new ServletException(e);
+	    }
 		
-		if(Objects.isNull(action)) {
-			action = "showItems";
-		}
-		
-		switch(action) {
-			case "showItems":
-			try {
-				showItems(request, response);
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-				break;
-				
-			case "showItem":
-			try {
-				showItem(request, response);
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-				break;
-				
-			case "addItem":
-			try {
-				addItem(request, response);
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-				break;
-				
-			case "deleteItem":
-				deleteItem(request, response);
-				break;
-				
-			case "editItem":
-			try {
-				editItem(request, response);
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-				break;
-				
-			default:
-			try {
-				showItems(request, response);
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-				break;
-		
-		
-		}
+	}
+	
+	
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+	        throws ServletException, IOException {
+
+	    String action = request.getParameter("action");
+
+	    if (Objects.isNull(action)) {
+	        action = "showItems";
+	    }
+
+	    try {
+	        switch (action) {
+	            case "showItems":
+	                showItems(request, response);
+	                break;
+
+	            case "showItem":
+	                showItem(request, response);
+	                break;
+
+	            case "addItem":
+	                addItem(request, response);
+	                break;
+
+	            case "deleteItem":
+	                deleteItem(request, response);
+	                break;
+
+	            case "editItem":
+	                editItem(request, response);
+	                break;
+
+	            default:
+	                showItems(request, response);
+	                break;
+	        }
+	    } catch (SQLException e) {
+	        throw new ServletException(e);
+	    }
 	}
 
-	private void editItem(HttpServletRequest request, HttpServletResponse response) throws SQLException {
+	private void editItem(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException {
 		// UPDATE DATA
 		
-			String name = request.getParameter("name");
-			double price = Double.parseDouble(request.getParameter ("price"));
-			int totalNumber =  Integer.parseInt(request.getParameter ("totalNumber")); 
-			Long id =  Long.parseLong(request.getParameter ("id"));
-			
-			ItemService itemService = new ItemServiceImpl(dataSource);
-			Item item = new Item(id,name, price, totalNumber);
+			Item item = getItemFromRequest(request);
+	
+			Long id = Long.parseLong(request.getParameter("id"));
+	
+			item.setId(id);
 			itemService.updateItem(item);
 			
-			showItems(request,response);
+			response.sendRedirect("ItemController?action=showItems");
 				
 		
 	}
 
-	private void deleteItem(HttpServletRequest request, HttpServletResponse response) {
-		// DELETE DATA .........
-				
-			try {
-				Long id =  Long.parseLong(request.getParameter ("id")); 					
-				ItemService itemService = new ItemServiceImpl(dataSource);
-				
-				itemService.deleteItem(id);
-				
-				showItems(request,response);
+	private void deleteItem(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException {
+		// DELETE DATA .........	
+		
+		Long id =  Long.parseLong(request.getParameter ("id")); 					
+		
+		
+		itemService.deleteItem(id);
+		
+		response.sendRedirect("ItemController?action=showItems");
 			
-			}catch (Throwable e) {
-				System.out.println("----> "+e.getMessage());
-			}
 		
 	}
 
-	private void addItem(HttpServletRequest request, HttpServletResponse response) throws SQLException {
+	private void addItem(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException {
 		// GET DATA .........
-		String name = request.getParameter("name");
-		double price = Double.parseDouble(request.getParameter ("price"));
-		int totalNumber =  Integer.parseInt(request.getParameter ("totalNumber")); 
-		
-		ItemService itemService = new ItemServiceImpl(dataSource);
-		Item item = new Item(name, price, totalNumber);
+		Item item = getItemFromRequest(request);
 		itemService.addItem(item);
 		
-		showItems(request,response);
+		response.sendRedirect("ItemController?action=showItems");
 	}
 
 	private void showItem(HttpServletRequest request, HttpServletResponse response) throws SQLException {
 		// GET DATE
 		Long id =  Long.parseLong(request.getParameter ("id")); 		
-		ItemService itemService = new ItemServiceImpl(dataSource);
+		
 		
 		Item item = itemService.getItem(id);
 		if(Objects.nonNull(item)) {
@@ -150,7 +130,7 @@ public class ItemController extends HttpServlet {
 
 	private void showItems(HttpServletRequest request, HttpServletResponse response) throws SQLException {
 		// GET DATA .........
-		ItemService itemService = new ItemServiceImpl(dataSource);
+		
 		List<Item> items = itemService.getItems();
 		
 		request.setAttribute("allItems", items);
@@ -162,6 +142,14 @@ public class ItemController extends HttpServlet {
 			System.out.println("--->"+e.getMessage());
 			
 		}
+	}
+	
+	private Item getItemFromRequest(HttpServletRequest request) {
+		String name = request.getParameter("name");
+	    double price = Double.parseDouble(request.getParameter("price"));
+	    int totalNumber = Integer.parseInt(request.getParameter("totalNumber"));
+
+	    return new Item(name, price, totalNumber);
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
