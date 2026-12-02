@@ -25,170 +25,113 @@ public class ItemServiceImpl implements ItemService{
 		this.dataSource = dataSource;
 	}
 	
+	private Item mapResultSetToItem(ResultSet resultSet) throws SQLException {
+		Long id = resultSet.getLong("ID");
+		String name = resultSet.getString("NAME");
+		Double price = resultSet.getDouble("PRICE");
+		int totalNumber = resultSet.getInt("TOTAL_NUMBER");
+		Item item = new Item(id,name, price, totalNumber);
+		return item;
+	}
+	
+	
 	@Override
 	public List<Item> getItems() {
-		Connection connection = null;
-		Statement statement = null;
+	
+		String query = "SELECT * FROM HR.ITEM ORDER BY ID";
+		List<Item> items = new ArrayList<>();
 		
-		try {
-			connection = dataSource.getConnection();
-			statement = connection.createStatement();
+		try(Connection connection = dataSource.getConnection();
+			Statement statement = connection.createStatement();
+			ResultSet resultSet = statement.executeQuery(query)){
 			
-			String query = "SELECT * FROM HR.ITEM ORDER BY ID";
-			ResultSet resultSet = statement.executeQuery(query);
 			
-			List<Item> items = new ArrayList<>();
-			
-			while(resultSet.next()) {
-				Long id = resultSet.getLong("ID");
-				String name = resultSet.getString("NAME");
-				Double price = resultSet.getDouble("PRICE");
-				int totalNumber = resultSet.getInt("TOTAL_NUMBER");
-				Item item = new Item(id,name, price, totalNumber);
-				items.add(item);
+			while (resultSet.next()) {
+				items.add(mapResultSetToItem(resultSet));
 			}
-			
 			return items;
-		} catch(SQLException e) {
-			System.out.println("Exception "+ e.getMessage());
-		} 
-		finally {
-			try {
-				if(Objects.nonNull(statement)) {
-					statement.close();
-				}
-
-				if(Objects.nonNull(connection)){
-					connection.close();
-				}
-			}catch(SQLException e) {
-				System.out.println("Exception "+ e.getMessage());
-			}
-		}
-		return null;
-	}
-
-	@Override
-	public Item getItem(Long id) {
-		Connection connection = null;
-		PreparedStatement statement = null;
-		
-		try {
-			connection = dataSource.getConnection();
-			
-			
-			String query = "SELECT * FROM HR.ITEM WHERE id = ?";
-			
-			statement = connection.prepareStatement(query);
-			statement.setLong(1,id);
-			
-			ResultSet resultSet =  statement.executeQuery();
-			
-			if (resultSet.next()) {
-			    Long itemId = resultSet.getLong("ID");
-			    String name = resultSet.getString("NAME");
-			    Double price = resultSet.getDouble("PRICE");
-			    int totalNumber = resultSet.getInt("TOTAL_NUMBER");
-
-			    return new Item(itemId, name, price, totalNumber);
-			}
-			
-		} catch(SQLException e) {
-			System.out.println("Exception "+ e.getMessage());
-		} 
-		finally {
-			try {
-				if(Objects.nonNull(statement)) {
-					statement.close();
-				}
-
-				if(Objects.nonNull(connection)){
-					connection.close();
-				}
-				
-			}catch(SQLException e) {
-				System.out.println("Exception "+ e.getMessage());
-			}
-		}
-		return null;
-	}
-
-	@Override
-	public boolean addItem(Item item) {
-		Connection connection = null;
-		PreparedStatement statement = null;
-		
-		try {
-			connection = dataSource.getConnection();
-			
-			String query = "INSERT INTO HR.ITEM (NAME, PRICE, TOTAL_NUMBER) VALUES (?,?,?)";
-			statement = connection.prepareStatement(query);
-			
-	        statement.setString(1, item.getName());
-	        statement.setDouble(2, item.getPrice());
-	        statement.setInt(3, item.getTotalNumber());
-	        
-	        int rowsAffected = statement.executeUpdate();
-
-	        return rowsAffected > 0;
 			
 		} catch (SQLException e) {
 	        System.out.println("Exception " + e.getMessage());
-	    } finally {
-	        try {
-	        	if(Objects.nonNull(statement)) {
-					statement.close();
-				}
-
-				if(Objects.nonNull(connection)){
-					connection.close();
-				}
-	        } catch (SQLException e) {
-	            System.out.println("Exception " + e.getMessage());
-	        }
 	    }
+		return null;
+	}
 
-	    return false;
+	@Override
+	public Item getItem(Long id) {		
+		String query = "SELECT * FROM HR.ITEM WHERE id = ?";
+		try(Connection connection = dataSource.getConnection();
+				PreparedStatement statement = connection.prepareStatement(query);){
+			
+			statement.setLong(1, id);
+			
+			try(ResultSet resultSet = statement.executeQuery()){
+				if(resultSet.next()) {
+					return mapResultSetToItem(resultSet);
+				}
+			}
+			
+		}catch (SQLException e) {
+	        System.out.println("Exception " + e.getMessage());
+	    }
+		return null;
+	}
+
+	private boolean executeUpdate(String query, Object... parameters) {
+		try (Connection connection = dataSource.getConnection();
+			PreparedStatement statement = connection.prepareStatement(query)){
+			
+			for(int i=0;i<parameters.length;i++) {
+				if (parameters[i] instanceof String) {
+	                statement.setString(i + 1, (String) parameters[i]);
+
+	            } else if (parameters[i] instanceof Double) {
+	                statement.setDouble(i + 1, (Double) parameters[i]);
+
+	            } else if (parameters[i] instanceof Integer) {
+	                statement.setInt(i + 1, (Integer) parameters[i]);
+
+	            } else if (parameters[i] instanceof Long) {
+	                statement.setLong(i + 1, (Long) parameters[i]);
+	            }
+			}
+			
+			return statement.executeUpdate() > 0;
+			
+			
+		}catch(SQLException e) {
+	        System.out.println("Exception " + e.getMessage());
+	    }
+		
+		return false;
+	}
+	
+	@Override
+	public boolean addItem(Item item) {
+		
+		String query = "INSERT INTO HR.ITEM (NAME, PRICE, TOTAL_NUMBER) VALUES (?,?,?)";
+		return executeUpdate(query, 
+				item.getName(),
+				item.getPrice(),
+				item.getTotalNumber());
 	}
 
 	@Override
 	public boolean updateItem(Item item) {
 		String query = "UPDATE HR.ITEM SET NAME=?, PRICE=?, TOTAL_NUMBER=? WHERE ID=?";
 		
-		try (Connection connection = dataSource.getConnection();
-		         PreparedStatement statement = connection.prepareStatement(query)) {
-			
-			statement.setString(1, item.getName());
-	        statement.setDouble(2, item.getPrice());
-	        statement.setInt(3, item.getTotalNumber());
-	        statement.setLong(4, item.getId());
-	        
-	        int rowsAffected = statement.executeUpdate();
-
-	        return rowsAffected > 0;
-	        
-		}catch (SQLException e) {
-	        System.out.println("Exception " + e.getMessage());
-	    }
-	        
-		return false;
+		return executeUpdate(query, 
+				item.getName(),
+				item.getPrice(),
+				item.getTotalNumber(),
+				item.getId());
 	}
 
 	@Override
 	public boolean deleteItem(Long id) {
 		String query = "DELETE FROM HR.ITEM WHERE ID=?";
-		try (Connection connection = dataSource.getConnection();
-		         PreparedStatement statement = connection.prepareStatement(query)) {
-			statement.setLong(1,id);
-			int rowsAffected = statement.executeUpdate();
-
-	        return rowsAffected > 0;
-	        
-		}catch (SQLException e) {
-	        System.out.println("Exception " + e.getMessage());
-	    }
-		
-		return false;
+		return executeUpdate(query, id);
+	
 	}
 
 }
