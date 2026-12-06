@@ -1,0 +1,112 @@
+1- b
+2- Output / Result: 3:2
+Explanation: 17 divides 5 = 3.5 but bc a's datatype is int so will be just 3 and n = 2, the result of concatenation will be 3:2
+
+3- c
+4- Output / Result: 6 10
+Explanation: prefix-> العدد قيمته هتزداد بقيمة واحد وبعدين ينفذ الكود بالقيمة بعد الزيادة
+ 	     postfix-> الكود هيتنفض بقيمة العدد قبل الزيادة وبعد تنفيذ الكود العدد هيزيد قيمته بواحد
+5- ال nextInt بتقرأ الرقم بس وبتسيب ال enter في ال input buffer ف لما بيجي عند الاسم هو بياخد ال enter وبيعتبرها ال input الجديد بتاع الاسم ف الحل اننا نعمل scanner.nextLine(); قبل الاسم عشان ياخد فيها ال enter ويكون مستني input بقا جديد للاسم 
+الكود هيكون كده:
+int age = scanner.nextInt();
+    scanner.nextLine();
+    String name = scanner.nextLine();
+6- b
+7- true
+   false
+   true
+Explanation: بالنسبة ل s1 , s2 ف هم الاتنين نفس النص ف النص بيتخزن مرة واحده في حاجة اسمها  string pool وبيكون المتغيرين بيشاوروا على نفس العنصر ف لما بقارنهم ببعض هم بيكونوا بيشاوروا على نفس الحاجة ف هو هو نفس ال refrance ف الناتج بيكون true لكن لما عملت s3 ف انا عملت object جديد من ال string ف هو كده بيكون ليه refrence تاني وبيشاور على القيمة في مكان تاني غير اللي في ال string pool ف لما جيت اقارن بينهم في تاني حاجة طلع false عشان كل واحد فيهم بشاور على حاجة مختلفة لاني هنا بقارن بين ال refrance مش القيمة نفسها لما جيت بقا في تالت حاجة استخمت equals هو هنا طلع true لان هنا بيقارن بين القيم نفسها مش ال refrances وهم نفس القيمة ف تمام.
+
+8- c
+9- public static boolean isPalindrome(String str) {
+
+    str = str.trim().toLowerCase();
+
+    int left = 0;
+    int right = str.length() - 1;
+
+    while (left < right) {
+
+        if (str.charAt(left) != str.charAt(right)) {
+            return false;
+        }
+
+        left++;
+        right--;
+    }
+
+    return true;
+}
+
+
+10- c
+11- Output / Result: 0,7,3
+    Explanation: في Java لما تعمل Array من نوع int، كل العناصر بتبدأ تلقائيًا بالقيمة 0 وانا هنا مغيرتش قيمة أي عنصر فيهم غير 1 بس ف عشان كده طلع قيمة اول عنصر ب 0
+12-
+primitive:
+ public static void test(int x) {
+    x = 100;
+}
+
+public static void main(String[] args) {
+    int num = 10;
+
+    test(num);
+
+    System.out.println(num); //10
+}
+
+هنا القيمة هتكون 10 زي ما هي بردو مش هتتغير عشان هو هيغير القيمة اللي موجوده داخل ال scope بتاع ال function نفسها مش المتغير اللي انا بعته
+
+object reference:
+static class Student {
+    String name = "Aya";
+}
+
+public static void change(Student s) {
+    s.name = "Duaa";
+}
+
+public static void main(String[] args) {
+    Student student = new Student();
+
+    change(student);
+
+    System.out.println(student.name); // Duaa
+}
+هنا القيمة هتتغير عشان الاتنين بيشاوروا على نفس الاسم في نفس ال object ف هتتأثر عادي وهتظهر عندي القيمة الجديدة
+
+Arrays: 
+public static void test(int[] arr) {
+    arr[0] = 100;
+}
+
+public static void main(String[] args) {
+    int[] numbers = {10, 20, 30};
+    System.out.println(numbers[0]); // 10
+
+    test(numbers);
+
+    System.out.println(numbers[0]); // 100
+}
+هنا انا ببعت ال array بس بيكون الاتنين بييشاوروا على نفس قيمة ال array يعني هي واحده عادي اللي بيغير فيها هنا انا ببعت ال refrance مش ال القيمة ف التعديل بيظهر على الاصلية عادي 
+
+13- c
+14- لو معملتش انا أي Constructor  ف java  بتعمل تلقائيا ال default Constructor وده بيكون من غير أي parameters لكن لو عملت انا أي واحد ف ال default Constructor  مش هيتعمل لوحده لازم انا ابقى اعمل Constructor من غير أي parameters  لو محتاجه
+15- B
+16-
+ Method Overloading ----> معناه اني اعمل اكتر من method بنفس الاسم ولكن باختلاف نوع ال return type وممكن باختلاف عدد ال parameters  وممكن باختلاف نوع ال parameter  نفسها او عددهم
+Method Overriding ----> معناها اني يكون عندي كلاس فيه ال method  ويجي كلاس يورث منه ويكون عايز يعدل طريقة عمل ال method  دي او يضيف فيها حاجة زيادة ف بيعمل عليها التعديل بس بيكون بنفس الاسم ونفس ال return type وكل حاجة الاختلاف في ال body بس.
+17- Output / Result: cat
+Explanation: هنا كلاس ال cat  ورث من ال animal وعمل override  على ال sound ف في االحالة دي هو غير طريقة التنفيض بتاعتها ف لما جيت عملت ال object اللي اسمه a هو object من ال cat  ف هو كده هينفذ ال sound method اللي في ال cat  ف هيطبع cat
+18- c
+19- ال composition  دي عبارة عن علاقة has a يعني مثلا لو عندي engine و car  ف ال car - has a - engine  ف في الحالة دي بستخدم composition لانه مبيورثش منه حاجة هو بيحتوي عليه 
+لكن ال inheritance  عبارى عن علاقة is a  يعني لو عندي animal  و cat ف ال cat - is an - animal ف هنا بستتخد ال inheritance  لان الحيوانات بيكون ليها صفات كتير مشتركة والاختلافي في حاجات بسيطة ف هنا ممكن اعمل ال animal  في صفات معينة واخلي ال cat او أي كلاس تاني حيوان بردو يورث منه الصفات دي.
+20- B
+21- هيمسح ali  من ال list و هيفضل فيها mona  بس 
+22- ArrayList: index access o(1), Insertion in Middle o(n), Removal in Middle o(n)
+ LinkedList: Indexed Access o(n), Insertion in Middle o(1), Removal in Middle(1)
+23- B
+25- A
+27- C
+
