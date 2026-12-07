@@ -1,0 +1,36 @@
+CREATE TABLE player (
+	id NUMBER 
+		CONSTRAINT id_nn NOT NULL
+		CONSTRAINT id_uk UNIQUE,
+		
+	name VARCHAR2(50)
+		CONSTRAINT player_name_uk UNIQUE,
+		
+	age NUMBER
+);
+
+-------------------------------------------------
+
+CREATE TABLE manager (
+	id NUMBER 
+		CONSTRAINT manager_id_nn NOT NULL
+		CONSTRAINT manager_id_uk UNIQUE,
+		
+	name VARCHAR2(50)
+		CONSTRAINT manager_name_uk UNIQUE,
+		
+	salary NUMBER
+);
+
+-------------------------------------------------
+
+CREATE TABLE manager2 (
+	id NUMBER 
+		CONSTRAINT manager2_id_nn NOT NULL
+		CONSTRAINT manager2_id_pk PRIMARY KEY,
+		
+	name VARCHAR2(50),
+		
+	age NUMBER
+	
+);

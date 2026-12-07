@@ -1,0 +1,14 @@
+CREATE TABLE Languages (
+	id NUMBER PRIMARY KEY,
+	name varchar2(50)
+)
+
+CREATE TABLE Teacher(
+	id NUMBER PRIMARY KEY,
+	name varchar2(50),
+	salary NUMBER,
+	language_id NUMBER,
+	
+	CONSTRAINT fk_teacher_lang FOREIGN KEY (language_id) REFERENCES Languages(id)
+)
+

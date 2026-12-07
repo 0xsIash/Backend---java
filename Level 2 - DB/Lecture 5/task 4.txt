@@ -1,0 +1,15 @@
+CREATE TABLE Phone   (
+	id NUMBER PRIMARY KEY,
+	phoneNumber varchar2(11)
+	
+)
+
+CREATE TABLE Employee  (
+	id NUMBER PRIMARY KEY,
+	name varchar2(50),
+	age NUMBER,
+	phone_id NUMBER NOT NULL UNIQUE,
+	
+	CONSTRAINT fk_employee_phone FOREIGN KEY (phone_id) REFERENCES Phone(id)
+)
+
