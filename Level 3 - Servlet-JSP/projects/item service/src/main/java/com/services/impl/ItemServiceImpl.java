@@ -52,9 +52,8 @@ public class ItemServiceImpl implements ItemService{
 			return items;
 			
 		} catch (SQLException e) {
-	        System.out.println("Exception " + e.getMessage());
+			throw new RuntimeException("Failed to retrieve items from database.", e);
 	    }
-		return null;
 	}
 
 	@Override
@@ -72,7 +71,7 @@ public class ItemServiceImpl implements ItemService{
 			}
 			
 		}catch (SQLException e) {
-	        System.out.println("Exception " + e.getMessage());
+			throw new RuntimeException("Failed to retrieve items from database.", e);
 	    }
 		return null;
 	}
@@ -102,7 +101,7 @@ public class ItemServiceImpl implements ItemService{
 		} catch(SQLException e) {
 
 		    if (e.getErrorCode() == 1) {
-		        throw new RuntimeException("Item already exists.");
+		        throw new RuntimeException("Item already exists. Please use a different name.");
 		    }
 
 		    throw new RuntimeException("Database error: " + e.getMessage());

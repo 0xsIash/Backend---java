@@ -229,6 +229,14 @@
             transform: translateY(-2px);
             box-shadow: 0 12px 25px rgba(90, 100, 200, 0.4);
         }
+        
+        .empty-message {
+		    text-align: center;
+		    padding: 35px;
+		    font-size: 20px;
+		    font-weight: bold;
+		    color: #888;
+		}
 
         /* Responsive Design */
 
@@ -295,7 +303,8 @@
 
                 <tbody>
                 <%
-                    for(Item item: items){
+	                if (items != null && !items.isEmpty()) {
+	                    for(Item item: items){
                 %>
 
                     <tr>
@@ -314,8 +323,17 @@
                     </tr>
 
                 <%
-                    }
-                %>
+			        }
+			    } else {
+			%>
+			    <tr>
+			        <td colspan="5" class="empty-message">
+			            No items found
+			        </td>
+			    </tr>
+			<%
+			    }
+			%>
                 </tbody>
 
             </table>

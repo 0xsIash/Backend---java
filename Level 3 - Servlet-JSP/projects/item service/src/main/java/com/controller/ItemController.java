@@ -146,10 +146,9 @@ public class ItemController extends HttpServlet {
 		
 		// TODO front-end
 		try {
-			request.getRequestDispatcher("showItems.jsp").forward(request, response);
+		    request.getRequestDispatcher("showItems.jsp").forward(request, response);
 		} catch (ServletException | IOException e) {
-			System.out.println("--->"+e.getMessage());
-			
+		    throw new RuntimeException(e);
 		}
 	}
 	
