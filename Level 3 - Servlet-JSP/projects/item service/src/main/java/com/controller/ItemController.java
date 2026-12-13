@@ -69,8 +69,11 @@ public class ItemController extends HttpServlet {
 	                showItems(request, response);
 	                break;
 	        }
-	    } catch (SQLException e) {
-	        throw new ServletException(e);
+	    } catch (Exception e) {
+	    	e.printStackTrace();
+	    	
+	        request.setAttribute("errorMessage", e.getMessage());
+	        request.getRequestDispatcher("/error.jsp").forward(request, response);
 	    }
 	}
 
@@ -81,6 +84,10 @@ public class ItemController extends HttpServlet {
 	
 			Long id = Long.parseLong(request.getParameter("id"));
 	
+			if (itemService.getItem(id) == null) {
+			    throw new RuntimeException("Item with ID " + id + " was not found.");
+			}
+			
 			item.setId(id);
 			itemService.updateItem(item);
 			
@@ -94,12 +101,11 @@ public class ItemController extends HttpServlet {
 		
 		Long id =  Long.parseLong(request.getParameter ("id")); 					
 		
-		
+		if (itemService.getItem(id) == null) {
+		    throw new RuntimeException("Item with ID " + id + " was not found.");
+		}
 		itemService.deleteItem(id);
-		
-		response.sendRedirect("ItemController?action=showItems");
-			
-		
+	
 	}
 
 	private void addItem(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException {
@@ -121,8 +127,11 @@ public class ItemController extends HttpServlet {
 			try {
 				request.getRequestDispatcher("updateItem.jsp").forward(request, response);
 			} catch (ServletException | IOException e) {
-				System.out.println("--->"+e.getMessage());
+				throw new RuntimeException(e);
 			}
+		}
+		else {
+			throw new RuntimeException("Item with ID " + id + " was not found.");
 		}
 		
 		
@@ -145,13 +154,21 @@ public class ItemController extends HttpServlet {
 	}
 	
 	private Item getItemFromRequest(HttpServletRequest request) {
-		String name = request.getParameter("name");
-	    double price = Double.parseDouble(request.getParameter("price"));
-	    int totalNumber = Integer.parseInt(request.getParameter("totalNumber"));
+
+	    String name = request.getParameter("name");
+	    String priceParam = request.getParameter("price");
+	    String totalNumberParam = request.getParameter("totalNumber");
+
+	    if (priceParam == null || priceParam.isBlank()
+	            || totalNumberParam == null || totalNumberParam.isBlank()) {
+	        throw new IllegalArgumentException("Price and total number are required");
+	    }
+
+	    double price = Double.parseDouble(priceParam);
+	    int totalNumber = Integer.parseInt(totalNumberParam);
 
 	    return new Item(name, price, totalNumber);
 	}
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		doGet(request, response);
 	}

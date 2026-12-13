@@ -99,11 +99,15 @@ public class ItemServiceImpl implements ItemService{
 			return statement.executeUpdate() > 0;
 			
 			
-		}catch(SQLException e) {
-	        System.out.println("Exception " + e.getMessage());
-	    }
+		} catch(SQLException e) {
+
+		    if (e.getErrorCode() == 1) {
+		        throw new RuntimeException("Item already exists.");
+		    }
+
+		    throw new RuntimeException("Database error: " + e.getMessage());
+		}
 		
-		return false;
 	}
 	
 	@Override

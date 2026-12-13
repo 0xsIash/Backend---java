@@ -370,22 +370,22 @@ form {
   <div class="text">
     Add Item
   </div>
-  <form action="/item-servic/ItemController">
+  <form action="/item-service/ItemController">
     <div class="form-row">
       <div class="input-data">
-        <input type="text" name="name">
+        <input type="text" name="name" required>
         <div class="underline"></div>
         <label>Name</label>
       </div>
       <div class="input-data">
-        <input type="text" name="price">
+        <input type="text" name="price" step="0.01" min="0" required>
         <div class="underline"></div>
         <label>PRICE</label>
       </div>
     </div>
     <div class="form-row">
       <div class="input-data">
-        <input type="text" name="totalNumber">
+        <input type="text" name="totalNumber" min="0" required>
         <div class="underline"></div>
         <label>TOTAL_NUMBER</label>
       </div>
