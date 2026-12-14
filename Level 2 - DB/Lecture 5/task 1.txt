@@ -12,14 +12,10 @@ CREATE TABLE player (
 -------------------------------------------------
 
 CREATE TABLE manager (
-	id NUMBER 
-		CONSTRAINT manager_id_nn NOT NULL
-		CONSTRAINT manager_id_uk UNIQUE,
-		
-	name VARCHAR2(50)
-		CONSTRAINT manager_name_uk UNIQUE,
-		
-	salary NUMBER
+    id NUMBER NOT NULL,
+    name VARCHAR2(50),
+    salary NUMBER,
+    CONSTRAINT manager_id_name_uk UNIQUE (id, name)
 );
 
 -------------------------------------------------
