@@ -1,0 +1,50 @@
+1-
+ALTER TABLE Orders
+ENABLE CONSTRAINT fk_customer_order;
+---------------------------------------------------------------------------------
+2-
+BEGIN
+    FOR c IN (
+        SELECT constraint_name
+        FROM user_constraints
+        WHERE table_name = 'PRODUCTS'
+    )
+    LOOP
+        EXECUTE IMMEDIATE
+        'ALTER TABLE PRODUCTS ENABLE CONSTRAINT ' || c.constraint_name;
+    END LOOP;
+END;
+/
+---------------------------------------------------------------------------------
+3-
+ALTER TABLE STAFF 
+enable CONSTRAINT salary_check;
+---------------------------------------------------------------------------------
+4-
+ALTER TABLE Departments 
+enable CONSTRAINT DEPT_ID_PK;
+---------------------------------------------------------------------------------
+5-
+في Oracle مفيش أمر مباشر اسمه ENABLE IF DISABLED
+بنقدر نتحقق من حالة الـ Constraint باستخدام USER_CONSTRAINTS
+
+SELECT constraint_name, status
+FROM user_constraints
+WHERE table_name = 'table_name';
+
+وممكن بقا نسخدم for loop عشان نفعله
+
+BEGIN
+    FOR c IN (
+        SELECT constraint_name
+        FROM user_constraints
+        WHERE table_name = 'table_name'
+        AND constraint_name = 'constraint_name'
+        AND status = 'DISABLED'
+    )
+    LOOP
+        EXECUTE IMMEDIATE
+        'ALTER TABLE table_name ENABLE CONSTRAINT ' || c.constraint_name;
+    END LOOP;
+END;
+/

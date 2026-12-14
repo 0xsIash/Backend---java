@@ -1,0 +1,19 @@
+1-
+ALTER TABLE Employees
+DROP CONSTRAINT chk_salary;
+---------------------------------------------------------------------------------
+2-
+ALTER TABLE Users
+DROP CONSTRAINT email_uk;
+---------------------------------------------------------------------------------
+3-
+ALTER TABLE Products
+DROP CONSTRAINT id_pk;
+---------------------------------------------------------------------------------
+4-
+ALTER TABLE Orders
+DROP CONSTRAINT fk_order_customer;
+---------------------------------------------------------------------------------
+5-
+ALTER TABLE Contacts
+MODIFY phone NULL;

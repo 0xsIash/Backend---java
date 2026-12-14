@@ -1,0 +1,25 @@
+1- 
+CREATE TABLE Employees_912(
+	name VARCHAR2(50),
+	age NUMBER,
+	CONSTRAINT age_check CHECK (age >= 18)
+);
+---------------------------------------------------------------------------------
+2- 
+CREATE TABLE staff(
+	 name VARCHAR2(50),
+	 salary NUMBER,
+	 CONSTRAINT salary_check CHECK (salary >= 3000 AND salary <= 10000)
+)
+--------------------------------------------------------------------------------
+3-
+ALTER TABLE PRODUCT 
+ADD CONSTRAINT price_check 
+CHECK (price>0)
+--------------------------------------------------------------------------------
+4-
+CREATE TABLE Students_912(
+	grade varchar2(1),
+	CONSTRAINT grade_check CHECK (grade IN ('A','B','C','D','E','F'))
+);
+

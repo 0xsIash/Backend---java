@@ -1,0 +1,26 @@
+1-
+ALTER TABLE Students
+RENAME CONSTRAINT chk_age TO check_min_age;
+---------------------------------------------------------------------------------
+2-
+ALTER TABLE Employees
+RENAME CONSTRAINT fk_emp_dept TO fk_employee_department;
+---------------------------------------------------------------------------------
+3-
+ALTER TABLE Users
+RENAME CONSTRAINT id_pk TO pk_users_id;
+---------------------------------------------------------------------------------
+4-
+ALTER TABLE Users
+RENAME CONSTRAINT username_uk TO uk_user_name;
+---------------------------------------------------------------------------------
+5-
+in SQL Server we use sp_rename
+EXEC sp_rename
+    'table_name.old_constraint_name',
+    'new_constraint_name',
+    'OBJECT';
+
+in PostgreSQL we use ALTER TABLE
+ALTER TABLE table_name
+RENAME CONSTRAINT old_constraint_name TO new_constraint_name;
