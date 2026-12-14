@@ -1,0 +1,6 @@
+What is the difference between DROP CONSTRAINT and DISABLE CONSTRAINT?
+ال drop constraint بستخدمه لما اكون عايز احذف ال constraint كله على بعضه وساعتها بيتشال من ال database خالص ولو احتاجت استخدمه لازم اعمله تاني من اول وجديد باستخدام add constraint
+
+
+ال disable constraint بستخدمه لما اكون عايز اوقف تفعيل ال constraint بشكل مؤقت وفي الحالة دي ال constraint بيفضل موجود في ال database عادي بس مش متفعل ولو احتاجت استخدمه تاني بقدر افعله عن طريق enable constraint.
+
