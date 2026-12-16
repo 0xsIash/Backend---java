@@ -40,11 +40,17 @@ public class ItemController extends HttpServlet {
 	    String action = request.getParameter("action");
 
 	    if (Objects.isNull(action)) {
-	        action = "showItems";
+	        action = "login";
 	    }
 
 	    try {
 	        switch (action) {
+		        case "login":
+	                login(request, response);
+	                break;
+		        case "signUp":
+		        	signUp(request, response);
+	                break;
 	            case "showItems":
 	                showItems(request, response);
 	                break;
@@ -136,6 +142,15 @@ public class ItemController extends HttpServlet {
 		
 		
 	}
+	
+	private void login(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.getRequestDispatcher("login.jsp").forward(request, response);
+	}
+	
+	private void signUp(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.getRequestDispatcher("signUp.jsp").forward(request, response);
+	}
+	
 
 	private void showItems(HttpServletRequest request, HttpServletResponse response) throws SQLException {
 		// GET DATA .........
