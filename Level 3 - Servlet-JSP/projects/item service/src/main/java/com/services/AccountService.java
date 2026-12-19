@@ -3,6 +3,7 @@ package com.services;
 import com.model.Account;
 
 public interface AccountService {
-	void logIn(Account account);
-	void signUp(Account account);
+	boolean logIn(Account account);
+	boolean signUp(Account account);
+	
 }

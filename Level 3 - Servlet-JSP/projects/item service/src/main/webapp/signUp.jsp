@@ -184,9 +184,7 @@ h1 {
         </div>
     <% } %>
 
-    <form action="ItemController" method="post">
-
-        <input type="hidden" name="action" value="signup">
+    <form action="AccountController" method="post">
 
         <div class="input-group">
             <input type="text" name="username" required autocomplete="username">
@@ -199,15 +197,19 @@ h1 {
         </div>
 
         <div class="input-group">
-            <input type="password" name="password" required autocomplete="new-password">
+            <input type="password" id="password" name="password" required autocomplete="new-password">
             <label>Password</label>
         </div>
 
         <div class="input-group">
-            <input type="password" name="confirmPassword" required autocomplete="new-password">
+            <input type="password" id="confirmPassword" name="confirmPassword" required autocomplete="new-password">
             <label>Confirm Password</label>
         </div>
 
+        <p id="passwordError" style="color: red; font-size: 12px; margin-top: -15px; margin-bottom: 15px; display: none;">
+            Passwords don't match!
+        </p>
+		<input hidden="true" type="text" name="action" value="signUp">
         <button type="submit" class="signup-btn">Sign Up</button>
 
     </form>
@@ -218,6 +220,28 @@ h1 {
     </p>
 
 </div>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function(event) {
+
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+        let errorMessage = document.getElementById("passwordError");
+
+        if (password !== confirmPassword) {
+
+            event.preventDefault();
+
+            errorMessage.style.display = "block";
+
+        } else {
+
+            errorMessage.style.display = "none";
+
+        }
+
+    });
+</script>
 
 </body>
 </html>

@@ -5,6 +5,21 @@ public class Account {
 	private String userName;
 	private String password; 
 	private String email;
+	
+	
+	public Account(String userName, String email, String password) {
+		this.userName = userName;
+		this.email = email;
+		this.password = password;
+	}
+	
+	public Account(Long id, String userName, String email, String password) {
+		this.id = id;
+		this.userName = userName;
+		this.email = email;
+		this.password = password;
+	}
+	
 	public Long getId() {
 		return id;	
 	}
@@ -17,10 +32,10 @@ public class Account {
 	public void setUserName(String userName) {
 		this.userName = userName;
 	}
-	public String getPassword() {
+	public String getpassword() {
 		return password;
 	}
-	public void setPassword(String password) {
+	public void setpassword(String password) {
 		this.password = password;
 	}
 	public String getEmail() {
