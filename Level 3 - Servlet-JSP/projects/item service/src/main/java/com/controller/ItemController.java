@@ -11,8 +11,10 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import javax.sql.DataSource;
 
+import com.model.Account;
 import com.model.Item;
 import com.services.ItemService;
 import com.services.impl.ItemServiceImpl;
@@ -35,6 +37,15 @@ public class ItemController extends HttpServlet {
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 	        throws ServletException, IOException {
+		
+		
+		HttpSession session = request.getSession(false);
+		if(session!=null && session.getAttribute("loggedInUser")!=null) {
+			Account account = (Account) session.getAttribute("loggedInUser");
+		}else {
+			response.sendRedirect("AccountController?action=login");
+			return;
+		}
 
 	    String action = request.getParameter("action");
 
