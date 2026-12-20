@@ -3,7 +3,7 @@ package com.services;
 import com.model.Account;
 
 public interface AccountService {
-	boolean logIn(Account account);
+	Account logIn(String userNameOrEmail, String password);
 	boolean signUp(Account account);
 	
 }

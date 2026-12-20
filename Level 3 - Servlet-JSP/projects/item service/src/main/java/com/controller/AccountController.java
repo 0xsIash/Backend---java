@@ -10,12 +10,12 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import javax.sql.DataSource;
 
 import com.model.Account;
 import com.services.AccountService;
 import com.services.impl.AccountServiceImpl;
-import com.services.impl.ItemServiceImpl;
 
 @WebServlet("/AccountController")
 public class AccountController extends HttpServlet {
@@ -68,6 +68,27 @@ public class AccountController extends HttpServlet {
 		
 	}
 	
+	private void processLogIn(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		
+		String usernameOrEmail = request.getParameter("usernameOrEmail");
+		String password = request.getParameter("password");
+		try {
+			Account account = accountService.logIn(usernameOrEmail, password);
+			if(account != null) {
+				HttpSession session = request.getSession();
+				session.setAttribute("loggedInUser", account);
+				response.sendRedirect("ItemController?action=showItems");
+			}else {
+				request.setAttribute("errorMessage","Invalid username/email or password");
+	            showLogInPage(request, response);
+			}
+		}catch (RuntimeException e) {
+            request.setAttribute("errorMessage", e.getMessage());
+            showLogInPage(request, response);
+        }
+	}
+	
 	 private void processSignUp(HttpServletRequest request,HttpServletResponse response)
 			throws ServletException, IOException {
 			
@@ -97,10 +118,13 @@ public class AccountController extends HttpServlet {
 		
 		String action = request.getParameter("action");
 		
-		if (action.equals("signUp")) {
+		if ("signUp".equals(action)) {
 			processSignUp(request, response);
 		
-		} else {
+		}else if("login".equals(action)) {
+			processLogIn(request, response);
+		}
+		else {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST);
 		}
 	}

@@ -2,6 +2,7 @@ package com.services.impl;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Objects;
 
@@ -22,8 +23,37 @@ public class AccountServiceImpl implements AccountService{
 		this.dataSource = dataSource;
 	}
 
-	public boolean logIn(Account account) {
-		return true;
+	private boolean verifyPassword(String password, String passwordHash) {
+		return BCrypt.checkpw(password, passwordHash);
+	}
+	
+	@Override
+	public Account logIn(String userNameOrEmail, String password) {
+		String query = "SELECT * FROM HR.ACCOUNT WHERE EMAIL = ? OR USERNAME = ?";
+		try(Connection connection = dataSource.getConnection();
+				PreparedStatement statement = connection.prepareStatement(query)){
+			
+			statement.setString(1, userNameOrEmail);
+			statement.setString(2, userNameOrEmail);
+			
+			try(ResultSet resultSet = statement.executeQuery()){
+				if(resultSet.next()) {
+					String hashedPassword = resultSet.getString("PASSWORDHASH");
+					if(verifyPassword(password,hashedPassword)) {
+						String userName = resultSet.getString("USERNAME");
+						String email = resultSet.getString("EMAIL");
+						Long id = resultSet.getLong("USERID");
+						return new Account(id,userName,email,hashedPassword);
+					}
+					
+				}
+			}
+			
+		}catch (SQLException e) {
+			throw new RuntimeException("Database  error during login.", e);
+	    }
+		
+		return null;
 	}
 	
 	private String hashPassword(String password) {
@@ -32,6 +62,7 @@ public class AccountServiceImpl implements AccountService{
         return BCrypt.hashpw(password, salt);
 	}
 	
+	@Override
 	public boolean signUp(Account account) {
 		String hashedPassword = hashPassword(account.getpassword());
 		
@@ -54,5 +85,7 @@ public class AccountServiceImpl implements AccountService{
 		    throw new RuntimeException("Database error: " + e.getMessage());
 		}
 	}
+
+
 
 }

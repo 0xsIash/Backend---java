@@ -1,9 +1,9 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -206,22 +206,23 @@
                 font-size: 1rem;
             }
         }
+
         .signup-link {
-		    text-align: center;
-		    margin-top: 22px;
-		    font-size: 13px;
-		    color: #777;
-		}
-		
-		.signup-link a {
-		    color: #8e44ad;
-		    font-weight: 600;
-		    text-decoration: none;
-		}
-		
-		.signup-link a:hover {
-		    text-decoration: underline;
-		}
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .signup-link a {
+            color: #8e44ad;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 
@@ -238,42 +239,32 @@
         </p>
 
         <% if (request.getAttribute("errorMessage") != null) { %>
-
             <div class="error-message">
                 <%= request.getAttribute("errorMessage") %>
             </div>
-
         <% } %>
 
-        <form action="/item-service/ItemController" method="post">
+        <form action="${pageContext.request.contextPath}/AccountController" method="post">
 
             <div class="form-row">
                 <div class="input-data">
-
                     <input type="text"
-                           name="username"
+                           name="usernameOrEmail"
                            autocomplete="username"
                            required>
-
                     <div class="underline"></div>
-
-                    <label>Username</label>
-
+                    <label>Username/Email</label>
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="input-data">
-
                     <input type="password"
                            name="password"
                            autocomplete="current-password"
                            required>
-
                     <div class="underline"></div>
-
                     <label>Password</label>
-
                 </div>
             </div>
 
@@ -282,10 +273,11 @@
             <input type="submit" value="Login" class="button">
 
         </form>
+
         <p class="signup-link">
-		    Don't have an account?
-		    <a href="signUp.jsp">Sign Up</a>
-		</p>
+            Don't have an account?
+            <a href="${pageContext.request.contextPath}/AccountController?action=signUp">Sign Up</a>
+        </p>
 
     </div>
 
