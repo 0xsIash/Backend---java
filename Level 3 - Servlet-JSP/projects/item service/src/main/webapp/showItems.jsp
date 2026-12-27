@@ -37,7 +37,7 @@
         .container {
             width: 100%;
             min-height: 610px;
-            padding: 50px 45px 45px;
+            padding: 35px 45px 45px;
 
             background: #f7f8fa;
             border-radius: 22px;
@@ -47,6 +47,41 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+
+        /* Header */
+
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .logout-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+
+            background: linear-gradient(
+                110deg,
+                #ff6a6a,
+                #e53935
+            );
+
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+
+            box-shadow: 0 5px 12px rgba(229, 57, 53, 0.25);
+
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(229, 57, 53, 0.4);
         }
 
         h1 {
@@ -142,33 +177,33 @@
         }
 
         .update-btn {
-		    display: inline-block;
-		    padding: 12px 22px;
-		
-		    border: none;
-		    border-radius: 30px;
-		
-		    background: linear-gradient(
-		        120deg,
-		        #65b85b,
-		        #48a34b
-		    );
-		
-		    color: white;
-		    font-size: 14px;
-		    font-weight: bold;
-		    text-decoration: none;
-		    cursor: pointer;
-		
-		    box-shadow: 0 5px 12px rgba(76, 175, 80, 0.25);
-		
-		    transition: transform 0.2s, box-shadow 0.2s;
-		}
-		
-		.update-btn:hover {
-		    transform: translateY(-2px);
-		    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
-		}
+            display: inline-block;
+            padding: 12px 22px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: linear-gradient(
+                120deg,
+                #65b85b,
+                #48a34b
+            );
+
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+
+            box-shadow: 0 5px 12px rgba(76, 175, 80, 0.25);
+
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .update-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+        }
 
         .delete-btn {
             display: inline-block;
@@ -229,14 +264,14 @@
             transform: translateY(-2px);
             box-shadow: 0 12px 25px rgba(90, 100, 200, 0.4);
         }
-        
+
         .empty-message {
-		    text-align: center;
-		    padding: 35px;
-		    font-size: 20px;
-		    font-weight: bold;
-		    color: #888;
-		}
+            text-align: center;
+            padding: 35px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #888;
+        }
 
         /* Responsive Design */
 
@@ -274,21 +309,43 @@
                 margin-top: 30px;
                 padding: 16px 35px;
             }
+
+            .logout-btn {
+                padding: 10px 20px;
+            }
         }
+
     </style>
 </head>
 
 <body>
 
 <%
-    List<Item> items = (List<Item>)request.getAttribute("allItems");
+    List<Item> items = (List<Item>) request.getAttribute("allItems");
 %>
 
     <div class="container">
 
+        <!-- Logout Button -->
+
+        <div class="top-bar">
+
+            <form action="AccountController" method="post">
+
+                <input type="hidden" name="action" value="logOut">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
         <h1>Items</h1>
 
         <div class="table-container">
+
             <table>
 
                 <thead>
@@ -302,44 +359,74 @@
                 </thead>
 
                 <tbody>
+
                 <%
-	                if (items != null && !items.isEmpty()) {
-	                    for(Item item: items){
+                    if (items != null && !items.isEmpty()) {
+
+                        for (Item item : items) {
                 %>
 
                     <tr>
-                        <td><strong><%= item.getId() %></strong></td>
-                        <td><%= item.getName() %></td>
-                        <td><%= item.getPrice() %></td>
-                        <td><%= item.getTotalNumber() %></td>
+
+                        <td>
+                            <strong><%= item.getId() %></strong>
+                        </td>
+
+                        <td>
+                            <%= item.getName() %>
+                        </td>
+
+                        <td>
+                            <%= item.getPrice() %>
+                        </td>
+
+                        <td>
+                            <%= item.getTotalNumber() %>
+                        </td>
 
                         <td class="actions">
+
                             <a href="ItemController?action=showItem&id=<%= item.getId() %>"
-                               class="update-btn">UPDATE</a>
+                               class="update-btn">
+                                UPDATE
+                            </a>
 
                             <a href="ItemController?action=deleteItem&id=<%= item.getId() %>"
-                               class="delete-btn">DELETE</a>
+                               class="delete-btn">
+                                DELETE
+                            </a>
+
                         </td>
+
                     </tr>
 
                 <%
-			        }
-			    } else {
-			%>
-			    <tr>
-			        <td colspan="5" class="empty-message">
-			            No items found
-			        </td>
-			    </tr>
-			<%
-			    }
-			%>
+                        }
+
+                    } else {
+                %>
+
+                    <tr>
+
+                        <td colspan="5" class="empty-message">
+                            No items found
+                        </td>
+
+                    </tr>
+
+                <%
+                    }
+                %>
+
                 </tbody>
 
             </table>
+
         </div>
 
-        <a href="addItem.html" class="add-btn">ADD ITEM</a>
+        <a href="addItem.html" class="add-btn">
+            ADD ITEM
+        </a>
 
     </div>
 
