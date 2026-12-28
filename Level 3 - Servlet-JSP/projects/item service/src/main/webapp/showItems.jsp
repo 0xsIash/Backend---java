@@ -9,9 +9,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Items Management</title>
 
     <style>
+
         * {
             margin: 0;
             padding: 0;
@@ -35,6 +37,8 @@
         }
 
         .container {
+            position: relative;
+
             width: 100%;
             min-height: 610px;
             padding: 35px 45px 45px;
@@ -47,6 +51,75 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+
+        /* Success Message */
+
+        .toast {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            padding: 13px 28px;
+            min-width: 280px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            background: linear-gradient(
+                110deg,
+                #587fe5,
+                #7650a5
+            );
+
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+
+            border-radius: 30px;
+
+            box-shadow: 0 6px 20px rgba(88, 127, 229, 0.25);
+
+            opacity: 1;
+            z-index: 1000;
+
+            animation: fadeIn 0.6s ease;
+        }
+
+        .toast span {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .toast.hide {
+            animation: fadeOut 1.2s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translate(-50%, -10px);
+            }
         }
 
         /* Header */
@@ -99,6 +172,8 @@
             -webkit-background-clip: text;
             color: transparent;
         }
+
+        /* Table */
 
         .table-container {
             width: 100%;
@@ -157,6 +232,8 @@
             color: #333;
         }
 
+        /* Action Buttons */
+
         .actions {
             display: flex;
             align-items: center;
@@ -208,6 +285,7 @@
         .delete-btn {
             display: inline-block;
             padding: 12px 22px;
+
             border: none;
             border-radius: 30px;
 
@@ -232,6 +310,8 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 15px rgba(255, 105, 0, 0.4);
         }
+
+        /* Add Button */
 
         .add-btn {
             display: inline-block;
@@ -265,6 +345,8 @@
             box-shadow: 0 12px 25px rgba(90, 100, 200, 0.4);
         }
 
+        /* Empty Message */
+
         .empty-message {
             text-align: center;
             padding: 35px;
@@ -288,6 +370,13 @@
 
             h1 {
                 font-size: 36px;
+            }
+
+            .toast {
+                top: 75px;
+                min-width: 240px;
+                padding: 11px 18px;
+                font-size: 13px;
             }
 
             th, td {
@@ -316,12 +405,51 @@
         }
 
     </style>
+
 </head>
 
 <body>
 
 <%
-    List<Item> items = (List<Item>) request.getAttribute("allItems");
+    String successMessage =
+        (String) session.getAttribute("successMessage");
+
+    if (successMessage != null) {
+        session.removeAttribute("successMessage");
+%>
+
+    <div id="toast" class="toast">
+        <span>✓</span>
+        <%= successMessage %>
+    </div>
+
+    <script>
+
+        setTimeout(() => {
+
+            const toast = document.getElementById("toast");
+
+            if (toast) {
+
+                toast.classList.add("hide");
+
+                setTimeout(() => {
+                    toast.remove();
+                }, 1200);
+
+            }
+
+        }, 500);
+
+    </script>
+
+<%
+    }
+%>
+
+<%
+    List<Item> items =
+        (List<Item>) request.getAttribute("allItems");
 %>
 
     <div class="container">
@@ -342,13 +470,18 @@
 
         </div>
 
+        <!-- Page Title -->
+
         <h1>Items</h1>
+
+        <!-- Items Table -->
 
         <div class="table-container">
 
             <table>
 
                 <thead>
+
                     <tr>
                         <th>ID</th>
                         <th>NAME</th>
@@ -356,6 +489,7 @@
                         <th>TOTAL_NUMBER</th>
                         <th>ACTION</th>
                     </tr>
+
                 </thead>
 
                 <tbody>
@@ -424,11 +558,14 @@
 
         </div>
 
-        <a href="addItem.html" class="add-btn">
+        <!-- Add Item Button -->
+
+        <a href="addItem.jsp" class="add-btn">
             ADD ITEM
         </a>
 
     </div>
 
 </body>
+
 </html>

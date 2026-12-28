@@ -38,7 +38,7 @@ public class ItemServiceImpl implements ItemService{
 	@Override
 	public List<Item> getItems() {
 	
-		String query = "SELECT * FROM HR.ITEM ORDER BY ID";
+		String query = "SELECT * FROM HR.ITEM WHERE ITEM_STATUS = 1 ORDER BY ID";
 		List<Item> items = new ArrayList<>();
 		
 		try(Connection connection = dataSource.getConnection();
@@ -132,8 +132,8 @@ public class ItemServiceImpl implements ItemService{
 
 	@Override
 	public boolean deleteItem(Long id) {
-		String query = "DELETE FROM HR.ITEM WHERE ID=?";
-		return executeUpdate(query, id);
+		String query = "UPDATE HR.ITEM SET ITEM_STATUS=? WHERE ID=?";
+		return executeUpdate(query,0, id);
 	
 	}
 

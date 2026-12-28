@@ -1,10 +1,15 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>ADD Item</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
-  <style>/* Base styles */
+<meta charset="UTF-8">
+<title>ADD Item</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
+
+<style>
 * {
     margin: 0;
     padding: 0;
@@ -20,10 +25,8 @@ body {
     min-height: 100vh;
     padding: 40px;
     background: linear-gradient(135deg, #71b7e6, #9b59b6);
-    font-family: 'Poppins', sans-serif;
 }
 
-/* Container */
 .container {
     max-width: 700px;
     width: 100%;
@@ -35,6 +38,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.3);
     position: relative;
     overflow: hidden;
+    animation: fadeInUp 0.6s ease-out;
 }
 
 .container::before {
@@ -47,7 +51,6 @@ body {
     background: linear-gradient(90deg, #71b7e6, #9b59b6);
 }
 
-/* Text heading */
 .text {
     font-size: 3rem;
     font-weight: 700;
@@ -57,15 +60,12 @@ body {
     -webkit-text-fill-color: transparent;
     margin-bottom: 50px;
     letter-spacing: 1px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Form */
 form {
     width: 100%;
 }
 
-/* Form rows */
 .form-row {
     display: flex;
     margin-bottom: 40px;
@@ -81,7 +81,6 @@ form {
     min-width: 250px;
 }
 
-/* Input fields */
 .input-data input {
     display: block;
     width: 100%;
@@ -113,7 +112,6 @@ form {
     font-weight: 500;
 }
 
-/* Underline animation */
 .input-data .underline {
     position: absolute;
     bottom: 0;
@@ -138,7 +136,10 @@ form {
     transform: scaleX(1);
 }
 
-/* Submit button */
+.input-data input:focus {
+    border-bottom: 2px solid transparent;
+}
+
 .button {
     display: block;
     width: 100%;
@@ -156,25 +157,6 @@ form {
     color: white;
     transition: all 0.4s ease;
     box-shadow: 0 10px 30px rgba(113, 183, 230, 0.4);
-    position: relative;
-    overflow: hidden;
-    z-index: 1;
-}
-
-.button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(45deg, #9b59b6, #71b7e6);
-    transition: all 0.4s ease;
-    z-index: -1;
-}
-
-.button:hover::before {
-    left: 0;
 }
 
 .button:hover {
@@ -186,7 +168,6 @@ form {
     transform: translateY(-1px);
 }
 
-/* Back link */
 .back {
     text-align: center;
     margin-top: 30px;
@@ -205,7 +186,6 @@ form {
 
 .back a::before {
     content: '← ';
-    transition: all 0.3s ease;
 }
 
 .back a:hover {
@@ -213,11 +193,6 @@ form {
     transform: translateX(-5px);
 }
 
-.back a:hover::before {
-    transform: translateX(-5px);
-}
-
-/* Back link underline */
 .back a::after {
     content: '';
     position: absolute;
@@ -234,70 +209,62 @@ form {
     width: 100%;
 }
 
-/* Responsive design */
-@media (max-width: 700px) {
-    .container {
-        padding: 30px 25px;
-        margin: 20px;
+/* Error Toast */
+
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    min-width: 300px;
+    max-width: 90%;
+    padding: 18px 22px;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    animation: slideIn 0.5s ease forwards;
+}
+
+.toast.error {
+    background: #e74c3c;
+}
+
+.toast-icon {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.toast.hide {
+    animation: slideOut 0.5s ease forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
     }
-    
-    .text {
-        font-size: 2.5rem;
-        margin-bottom: 40px;
-    }
-    
-    .form-row {
-        flex-direction: column;
-        gap: 20px;
-        margin-bottom: 20px;
-    }
-    
-    .form-row .input-data {
-        width: 100%;
-        min-width: 100%;
-    }
-    
-    .button {
-        max-width: 100%;
-        padding: 16px 25px;
-        font-size: 1.1rem;
+    to {
+        opacity: 1;
+        transform: translateX(0);
     }
 }
 
-@media (max-width: 480px) {
-    body {
-        padding: 20px 10px;
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
     }
-    
-    .container {
-        padding: 25px 20px;
-    }
-    
-    .text {
-        font-size: 2rem;
-        margin-bottom: 30px;
-    }
-    
-    .input-data {
-        height: 60px;
-    }
-    
-    .input-data input {
-        font-size: 1rem;
-    }
-    
-    .button {
-        margin: 40px auto 30px;
-        padding: 14px 20px;
-        font-size: 1rem;
-    }
-    
-    .back a {
-        font-size: 1rem;
+    to {
+        opacity: 0;
+        transform: translateX(120%);
     }
 }
 
-/* Animation for form elements */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -309,96 +276,155 @@ form {
     }
 }
 
-.container {
-    animation: fadeInUp 0.6s ease-out;
+/* Responsive */
+
+@media (max-width: 700px) {
+    .container {
+        padding: 30px 25px;
+        margin: 20px;
+    }
+
+    .text {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .form-row .input-data {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .button {
+        max-width: 100%;
+        padding: 16px 25px;
+        font-size: 1.1rem;
+    }
 }
 
-.form-row .input-data {
-    animation: fadeInUp 0.6s ease-out forwards;
-    opacity: 0;
+@media (max-width: 480px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        padding: 25px 20px;
+    }
+
+    .text {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .input-data {
+        height: 60px;
+    }
+
+    .input-data input {
+        font-size: 1rem;
+    }
+
+    .button {
+        margin: 40px auto 30px;
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+
+    .back a {
+        font-size: 1rem;
+    }
+
+    .toast {
+        right: 5%;
+        min-width: 90%;
+    }
 }
-
-.form-row .input-data:nth-child(1) { animation-delay: 0.1s; }
-.form-row .input-data:nth-child(2) { animation-delay: 0.2s; }
-.form-row .input-data:nth-child(3) { animation-delay: 0.3s; }
-.button { animation: fadeInUp 0.6s ease-out 0.4s forwards; opacity: 0; }
-.back { animation: fadeInUp 0.6s ease-out 0.5s forwards; opacity: 0; }
-
-/* Focus styles */
-.input-data input:focus {
-    border-bottom: 2px solid transparent;
-}
-
-/* Placeholder */
-.input-data input::placeholder {
-    color: transparent;
-}
-
-.input-data input:focus::placeholder {
-    color: #999;
-}
-
-/* Loading animation for submit */
-.button.loading {
-    pointer-events: none;
-    position: relative;
-    color: transparent;
-}
-
-.button.loading::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 20px;
-    height: 20px;
-    margin: -10px 0 0 -10px;
-    border: 2px solid white;
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}</style>
-
+</style>
 </head>
-<body>
-<!-- partial:index.partial.html -->
-<div class="container">
-  <div class="text">
-    Add Item
-  </div>
-  <form action="/item-service/ItemController">
-    <div class="form-row">
-      <div class="input-data">
-        <input type="text" name="name" required>
-        <div class="underline"></div>
-        <label>Name</label>
-      </div>
-      <div class="input-data">
-        <input type="text" name="price" step="0.01" min="0" required>
-        <div class="underline"></div>
-        <label>PRICE</label>
-      </div>
-    </div>
-    <div class="form-row">
-      <div class="input-data">
-        <input type="text" name="totalNumber" min="0" required>
-        <div class="underline"></div>
-        <label>TOTAL_NUMBER</label>
-      </div>
-<input hidden="true" type="text" name="action" value="addItem">
-    </div>
-    <input type="submit" value="Add" class="button">
-  </form>
 
-  <p class="back">
-    <a href="ItemController?action=showItems" >Back To Items</a>
-  </p>
+<body>
+
+<%
+    String errorMessage = (String) session.getAttribute("errorMessage");
+    session.removeAttribute("errorMessage");
+%>
+
+<% if (errorMessage != null) { %>
+    <div class="toast error" id="toast">
+        <span class="toast-icon">&#10006;</span>
+        <span><%= errorMessage %></span>
+    </div>
+<% } %>
+
+<div class="container">
+
+    <div class="text">
+        Add Item
+    </div>
+
+    <form action="ItemController" method="post">
+
+        <div class="form-row">
+
+            <div class="input-data">
+                <input type="text" name="name" required>
+                <div class="underline"></div>
+                <label>Name</label>
+            </div>
+
+            <div class="input-data">
+                <input type="number" name="price"
+                    step="0.01" min="0" required>
+                <div class="underline"></div>
+                <label>PRICE</label>
+            </div>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="input-data">
+                <input type="number" name="totalNumber"
+                    min="0" required>
+                <div class="underline"></div>
+                <label>TOTAL_NUMBER</label>
+            </div>
+
+        </div>
+
+        <input type="hidden" name="action" value="addItem">
+
+        <input type="submit" value="Add" class="button">
+
+    </form>
+
+    <p class="back">
+        <a href="ItemController?action=showItems">
+            Back To Items
+        </a>
+    </p>
+
 </div>
-<!-- partial -->
+
+<script>
+const toast = document.getElementById("toast");
+
+if (toast) {
+    setTimeout(() => {
+        toast.classList.add("hide");
+
+        setTimeout(() => {
+            toast.remove();
+        }, 500);
+
+    }, 3000);
+}
+</script>
 
 </body>
 </html>

@@ -85,22 +85,49 @@ public class ItemController extends HttpServlet {
 			request.getRequestDispatcher("/error.jsp").forward(request, response);
 		}
 	}
+	
+	
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		doGet(request, response);
+	}
 
-	private void editItem(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException {
+
+	private void editItem(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException, ServletException {
 		// UPDATE DATA
 
 		Item item = getItemFromRequest(request);
 
-		Long id = Long.parseLong(request.getParameter("id"));
+		try {
+			Long id = Long.parseLong(request.getParameter("id"));
 
-		if (itemService.getItem(id) == null) {
-			throw new RuntimeException("Item with ID " + id + " was not found.");
+			if (itemService.getItem(id) == null) {
+				throw new RuntimeException("Item with ID " + id + " was not found.");
+			}
+
+			item.setId(id);
+			itemService.updateItem(item);
+			
+			// Success Message
+	        request.getSession().setAttribute(
+	            "successMessage",
+	            "Item updated successfully!");
+	        response.sendRedirect("ItemController?action=showItems");
+			
+			
+		}catch(RuntimeException e) {
+			if(e.getMessage() != null && e.getMessage().contains("Item already exists")) {
+				request.setAttribute(
+						"errorMessage",
+						 "This item name already exists!");
+				request.setAttribute("itemData", item);
+				
+				 request.getRequestDispatcher("/updateItem.jsp").forward(request, response);
+
+				 return;
+			}
+			throw e;
 		}
-
-		item.setId(id);
-		itemService.updateItem(item);
-
-		response.sendRedirect("ItemController?action=showItems");
 
 	}
 
@@ -113,16 +140,44 @@ public class ItemController extends HttpServlet {
 			throw new RuntimeException("Item with ID " + id + " was not found.");
 		}
 		itemService.deleteItem(id);
+		
+		// Success Message
+	    request.getSession().setAttribute(
+	        "successMessage",
+	        "Item deleted successfully!"
+	    );
+	    response.sendRedirect("ItemController?action=showItems");
 
 	}
-
-	private void addItem(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException {
+	
+	
+	private void addItem(HttpServletRequest request, HttpServletResponse response) throws SQLException, IOException, ServletException {
 		// GET DATA .........
 		Item item = getItemFromRequest(request);
-		itemService.addItem(item);
+		try {
+			itemService.addItem(item);
+			
+			// Success Message
+	        request.getSession().setAttribute(
+	            "successMessage",
+	            "Item added successfully!");
+	        response.sendRedirect("ItemController?action=showItems");
+			
+		}catch(RuntimeException e) {
+			if(e.getMessage() != null && e.getMessage().contains("Item already exists")) {
+				request.getSession().setAttribute(
+						"errorMessage",
+						 "This item name already exists!");
+				
+				 request.getRequestDispatcher("addItem.jsp").forward(request, response);
+
+				 return;
+			}
+			 throw e;
+		}
 		
-		response.sendRedirect("ItemController?action=showItems");
 	}
+	
 
 	private void showItem(HttpServletRequest request, HttpServletResponse response) throws SQLException {
 		// GET DATE
@@ -171,11 +226,6 @@ public class ItemController extends HttpServlet {
 		int totalNumber = Integer.parseInt(totalNumberParam);
 
 		return new Item(name, price, totalNumber);
-	}
-
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		doGet(request, response);
 	}
 
 	private boolean checkAuthentication(HttpServletRequest request, HttpServletResponse response) throws SQLException {
