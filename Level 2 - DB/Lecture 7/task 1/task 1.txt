@@ -1,0 +1,42 @@
+SELECT first_name, department_name
+FROM EMPLOYEES
+NATURAL JOIN DEPARTMENTS ;
+
+SELECT status, full_name
+FROM  ORDERS
+NATURAL JOIN CUSTOMERS;
+
+SELECT student_name, course_name
+FROM STUDENTS 
+NATURAL JOIN courses;
+
+SELECT project_name, employee_name
+FROM projects
+NATURAL JOIN employees;
+
+SELECT invoice_details, product_name
+FROM invoices
+NATURAL JOIN products;
+
+SELECT book_name, author_name
+FROM books
+NATURAL JOIN authors;
+
+SELECT class_schedule, instructor_name
+FROM classes
+NATURAL JOIN instructors;
+
+SELECT supplier_name, product_name
+FROM suppliers
+NATURAL JOIN products;
+
+SELECT order_id, shipping_details
+FROM orders
+NATURAL JOIN shipping;
+
+SELECT employee_name, job_title
+FROM employees
+NATURAL JOIN jobs;
+
+ 
+

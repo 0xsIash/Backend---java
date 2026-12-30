@@ -1,0 +1,6 @@
+انا هعرض اسم الموظف والقسم بتاعه والمرتب لما يكون بيشتغل في united kingdom
+
+الـ Inner Subquery بتجيب country_id للدولة اللي اسمها United Kingdom.
+الـ Subquery اللي بعدها بتجيب كل location_id الموجودة في الدولة دي.
+الـ Subquery التالتة بتجيب department_id للأقسام الموجودة في الـ locations دي.
+الـ Main Query بتعرض بيانات الموظفين اللي department_id بتاعهم موجود في النتيجة باستخدام IN.
